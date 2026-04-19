@@ -1,0 +1,23 @@
+game:GetService("Players")["LocalPlayer"]["Character"]:WaitForChild("Humanoid")["HipHeight"] = 0.001
+game:GetService("Players")["LocalPlayer"]["Character"]:WaitForChild("Humanoid")["WalkSpeed"] = 40
+game:GetService("Players")["LocalPlayer"]["Character"]:WaitForChild("Humanoid")["JumpPower"] = 0.5
+
+game:GetService("Players")["LocalPlayer"]["CharacterAdded"]:Connect(function()
+game:GetService("Players")["LocalPlayer"]["Character"]:WaitForChild("Humanoid")["HipHeight"] = 0.001
+game:GetService("Players")["LocalPlayer"]["Character"]:WaitForChild("Humanoid")["WalkSpeed"] = 40
+game:GetService("Players")["LocalPlayer"]["Character"]:WaitForChild("Humanoid")["JumpPower"] = 0.5
+
+
+game:GetService("Players")["LocalPlayer"]["Character"]:WaitForChild("Humanoid"):GetPropertyChangedSignal("HipHeight"):Connect(function()
+    game:GetService("Players")["LocalPlayer"]["Character"]:WaitForChild("Humanoid")["HipHeight"] = 0.001
+end)
+
+game:GetService("Players")["LocalPlayer"]["Character"]:WaitForChild("Humanoid"):GetPropertyChangedSignal("WalkSpeed"):Connect(function()
+    game:GetService("Players")["LocalPlayer"]["Character"]:WaitForChild("Humanoid")["WalkSpeed"] = 40
+end)
+
+game:GetService("Players")["LocalPlayer"]["Character"]:WaitForChild("Humanoid"):GetPropertyChangedSignal("JumpPower"):Connect(function()
+    game:GetService("Players")["LocalPlayer"]["Character"]:WaitForChild("Humanoid")["JumpPower"] = 0.5
+end)
+end)
+game:GetService("TextChatService")["TextChannels"]["RBXGeneral"]:SendAsync("shorty time")
